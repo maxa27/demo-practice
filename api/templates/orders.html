@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Заказы{% endblock %}
+
+{% block content %}
+<h1>Заказы</h1>
+
+{% if user.role == 'admin' %}
+    <p style="margin-bottom: 20px;">
+        <a href="{% url 'order_create' %}" class="btn">+ Добавить заказ</a>
+    </p>
+{% endif %}
+
+<table>
+    <thead>
+        <tr>
+            <th>Номер</th>
+            <th>Товар</th>
+            <th>Дата заказа</th>
+            <th>Дата доставки</th>
+            <th>Пункт выдачи</th>
+            <th>Клиент</th>
+            <th>Код получения</th>
+            <th>Статус</th>
+            {% if user.role == 'admin' %}
+                <th>Действия</th>
+            {% endif %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+            <tr>
+                <td>{{ order.order_number }}</td>
+                <td>{{ order.product.name }}</td>
+                <td>{{ order.order_date }}</td>
+                <td>{{ order.delivery_date }}</td>
+                <td>{{ order.pickup_point }}</td>
+                <td>{{ order.client.username }}</td>
+                <td>{{ order.pickup_code }}</td>
+                <td>{{ order.get_status_display }}</td>
+                {% if user.role == 'admin' %}
+                    <td>
+                        <a href="{% url 'order_edit' order.pk %}">Редактировать</a>
+                        <a href="{% url 'order_delete' order.pk %}">Удалить</a>
+                    </td>
+                {% endif %}
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="{% if user.role == 'admin' %}9{% else %}8{% endif %}">Заказов нет</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
