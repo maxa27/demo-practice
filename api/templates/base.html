@@ -1,8 +1,10 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="{% static 'api/icon.png' %}">
     <title>{% block title %}Магазин обуви{% endblock %}</title>
     <style>
         * {
@@ -170,6 +172,13 @@
             border: 1px solid #ddd;
         }
 
+        .formset-item {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #fafafa;
+        }
+
         .error {
             color: red;
             margin-bottom: 15px;
@@ -202,14 +211,15 @@
 </head>
 <body>
     <header class="header">
-        <div class="header-title">ООО "Обувь"</div>
+        <div style="display:flex;align-items:center;gap:12px;">
+            <img src="{% static 'api/icon.png' %}" class="logo" alt="Логотип">
+            <div class="header-title">ООО "Обувь"</div>
+        </div>
         <nav class="nav">
             {% if user.is_authenticated %}
-                <span class="user-info">{{ user.username }} ({{ user.get_role_display }})</span>
+                <span class="user-info">{{ user.username }} ({{ user.groups.first.name|default:"Клиент" }})</span>
                 <a href="{% url 'product_list' %}">Товары</a>
-                {% if user.role != 'client' %}
-                    <a href="{% url 'order_list' %}">Заказы</a>
-                {% endif %}
+                <a href="{% url 'order_list' %}">Заказы</a>
                 <a href="{% url 'logout' %}">Выйти</a>
             {% else %}
                 <a href="{% url 'login' %}">Войти</a>

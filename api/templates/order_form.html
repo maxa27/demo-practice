@@ -5,7 +5,7 @@
 {% block content %}
 <h1>{{ title }}</h1>
 
-<form method="post" style="max-width: 600px;">
+<form method="post" style="max-width: 700px;">
     {% csrf_token %}
 
     {% for field in form %}
@@ -15,6 +15,28 @@
             {% if field.errors %}
                 <span class="error">{{ field.errors }}</span>
             {% endif %}
+        </div>
+    {% endfor %}
+
+    <h2 style="margin: 20px 0 10px;">Позиции заказа</h2>
+    {{ formset.management_form }}
+    {% for item_form in formset %}
+        <div class="formset-item">
+            {% for field in item_form %}
+                {% if field.html_name != 'DELETE' %}
+                    <div class="form-group">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}:</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <span class="error">{{ field.errors }}</span>
+                        {% endif %}
+                    </div>
+                {% else %}
+                    <div style="margin-top:5px;">
+                        {{ field }} <label for="{{ field.id_for_label }}">Удалить позицию</label>
+                    </div>
+                {% endif %}
+            {% endfor %}
         </div>
     {% endfor %}
 
